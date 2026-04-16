@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake News Detection App</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f9;
+}
+
+header {
+    background: #3f51b5;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    padding: 15px;
+}
+
+.box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.box h3 {
+    background: #ff6ec7;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.full {
+    grid-column: span 5;
+}
+
+.green {
+    background: #4caf50;
+    color: white;
+}
+
+.yellow {
+    background: #ffc107;
+    color: black;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    margin-top: 10px;
+    padding: 10px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: #3f51b5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fake News Detection App</h1>
+    <p>Digital Business Model Canvas + Demo Checker</p>
+</header>
+
+<div class="container">
+
+    <div class="box">
+        <h3>Key Partners</h3>
+        <ul>
+            <li>Fact-checking organizations</li>
+            <li>Media institutions</li>
+            <li>Social media APIs</li>
+            <li>Cloud providers</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <h3>Key Activities</h3>
+        <ul>
+            <li>ML/NLP model training</li>
+            <li>News scraping</li>
+            <li>Database maintenance</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <h3>Value Proposition</h3>
+        <ul>
+            <li>Instant credibility check</li>
+            <li>Explainable results</li>
+            <li>Bias detection</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <h3>Customer Relationships</h3>
+        <ul>
+            <li>User feedback</li>
+            <li>Transparent results</li>
+            <li>Media literacy support</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <h3>Customer Segments</h3>
+        <ul>
+            <li>General readers</li>
+            <li>Students</li>
+            <li>Journalists</li>
+        </ul>
+    </div>
+
+    <div class="box full">
+        <h3>Fake News Checker (Demo)</h3>
+        <textarea id="newsInput" placeholder="Paste news here..."></textarea>
+        <button onclick="checkNews()">Check News</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <div class="box green full">
+        <h3>Cost Structure</h3>
+        <ul>
+            <li>Developer salaries</li>
+            <li>Cloud hosting</li>
+            <li>API costs</li>
+            <li>Marketing</li>
+        </ul>
+    </div>
+
+    <div class="box yellow full">
+        <h3>Revenue Streams</h3>
+        <ul>
+            <li>Freemium model</li>
+            <li>Premium features</li>
+            <li>API licensing</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+function checkNews() {
+    let text = document.getElementById("newsInput").value.toLowerCase();
+    let result = document.getElementById("result");
+
+    if (text.includes("shocking") || text.includes("click here") || text.includes("100% true")) {
+        result.innerHTML = "⚠️ Likely Fake News";
+        result.style.color = "red";
+    } else if (text.trim() === "") {
+        result.innerHTML = "Please enter some news text.";
+        result.style.color = "black";
+    } else {
+        result.innerHTML = "✅ Looks Genuine (Demo Only)";
+        result.style.color = "green";
+    }
+}
+</script>
+
+</body>
+</html>
